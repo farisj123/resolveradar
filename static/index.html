@@ -1,0 +1,61 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResolveRadar — AI Triage & SLA Risk Desk | Faris Ali Javed</title>
+<meta name="description" content="ResolveRadar: voice and chat IT triage, SLA breach-risk radar and knowledge-base self-heal. Built by Faris Ali Javed.">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='none' stroke='%232dd4bf' stroke-width='8'/><circle cx='50' cy='50' r='8' fill='%23f59e0b'/><path d='M50 50 L82 24' stroke='%232dd4bf' stroke-width='8'/></svg>">
+</head><body>
+<header><a class="brand" href="/"><span class="radar"><i></i></span>Resolve<b>Radar</b></a>
+<nav><a href="#radar">SLA Radar</a><a href="#triage">Voice Triage</a><a href="#kb">Self-Heal KB</a><a href="#contact">Contact</a></nav>
+<div id="authbar"><a class="btn ghost" href="/signin">Sign in</a><a class="btn" href="/signup">Sign up</a></div></header>
+
+<main>
+<section class="hero"><div>
+<p class="pill">● Project 2 · AI IT Helpdesk · by Faris Ali Javed</p>
+<h1>See the SLA breach<br><span>before it happens.</span></h1>
+<p class="lead">Speak or chat your IT problem. ResolveRadar classifies it, tries a knowledge-base self-heal first, then puts every ticket on a live breach-risk radar for agents.</p>
+<div class="cta"><a class="btn big" href="#triage">🎙 Start voice triage</a><a class="btn ghost big" href="#kb">Try self-heal first</a></div>
+<p class="muted" id="clock"></p>
+<div class="stats" id="stats"></div>
+</div><div class="radarbox" aria-hidden="true"><div class="sweep"></div>
+<span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span>
+<div class="radarlabel">SLA RISK RADAR<br><b id="risklabel">Scanning queue…</b></div></div></section>
+
+<section id="auth" class="card hidden"></section>
+
+<section id="triage" class="grid2">
+<div class="card"><h2>🎙 Voice & chat triage</h2>
+<p class="muted">Tap the microphone and describe the problem, or type it. AI classifies category, priority P1–P4, sentiment and team — then checks self-heal before creating a ticket.</p>
+<textarea id="triageText" rows="4" placeholder="e.g. Urgent — Wi-Fi is down for the whole team and we cannot work"></textarea>
+<div class="row"><button class="btn" id="micBtn">🎙 Speak</button>
+<button class="btn" id="triageBtn">Analyse with AI</button>
+<button class="btn ghost" id="ticketBtn">Create ticket</button></div>
+<div id="triageOut" class="out"></div></div>
+
+<div class="card"><h2>💬 Guided chat intake</h2><div id="chatlog" class="chatlog">
+<div class="msg bot">Hi, I'm Radar. What is not working?</div></div>
+<div class="row"><input id="chatInput" placeholder="Type your answer…"><button class="btn" id="chatBtn">Send</button></div>
+<p class="muted">Chat intake builds the ticket step by step: problem → impact → urgency.</p></div>
+</section>
+
+<section id="radar" class="card"><div class="row between"><h2>📡 SLA Risk Radar queue</h2>
+<button class="btn ghost" id="refreshBtn">Refresh</button></div>
+<div id="major"></div><div id="queue"><p class="muted">Sign in to see your tickets. Agents see the whole queue sorted by breach risk.</p></div></section>
+
+<section id="kb" class="card"><h2>🩹 Knowledge-base self-heal</h2>
+<div class="row"><input id="kbSearch" placeholder="Search fixes… e.g. wifi drops"><button class="btn" id="kbBtn">Search</button></div>
+<div id="kbList" class="kbgrid"></div></section>
+
+<section class="card" id="notifyCard"><h2>🔔 Notifications</h2>
+<p class="muted">In-app notifications always work. Email updates send via Brevo when configured. Web push: enable below (iPhone: Add to Home Screen first).</p>
+<button class="btn ghost" id="pushBtn">Enable web-push notifications</button>
+<div id="notifications"></div></section>
+
+<section id="contact" class="card"><h2>Contact</h2>
+<p><b>Faris Ali Javed</b> — Admin & creator of ResolveRadar.<br>
+<a href="https://www.linkedin.com/in/faris-a-javed/" target="_blank" rel="noopener">LinkedIn profile</a> ·
+<a href="https://github.com/farisj123" target="_blank" rel="noopener">GitHub</a></p>
+<p class="muted">Demo accounts: demo@resolveradar.app / DemoUser2026! · agent@resolveradar.app / DemoAgent2026!</p></section>
+</main>
+<footer>© 2026 Faris Ali Javed. All rights reserved. ResolveRadar is an original project; demo data is labelled demo.</footer>
+<script src="/app.js"></script></body></html>
