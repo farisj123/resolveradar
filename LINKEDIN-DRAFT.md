@@ -15,5 +15,5 @@ solved tickets become new knowledge articles.
 Built with Python, explainable AI scoring, secure auth and real statistics.
 © 2026 Faris Ali Javed
 
-Live: [ADD LIVE LINK] · GitHub: [ADD GITHUB LINK]
+Live: [ADD LIVE LINK] · GitHub: https://github.com/farisj123/resolveradar
 #ITSupport #ServiceDesk #AI #Python #Helpdesk

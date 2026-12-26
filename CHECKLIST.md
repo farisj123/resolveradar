@@ -7,9 +7,7 @@ Passed locally (tests 5/5 + live local server):
 - User cannot solve (403), agent solves, solved -> KB article created
 - Stats reflect real data; notifications created in-app
 Unverified / blocked:
-- GitHub new repo: connector create_repository 403 (app cannot create repos).
-  Parent/Faris browser step: create public repo "resolveradar" under farisj123,
-  then snapshot push-files from this folder.
+- GitHub: DONE 26 Dec 2026 https://github.com/farisj123/resolveradar (13 files).
 - Live deploy: needs Render (or similar) account action in browser with the
   repo; render.yaml ready. Set ADMIN_EMAILS, BREVO_API_KEY, BREVO_SENDER_EMAIL
   in host env (never in code/chat).
