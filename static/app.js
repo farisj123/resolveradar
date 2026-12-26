@@ -15,7 +15,7 @@ async function stats(){const{d}=await api('/api/stats');
  $('risklabel').textContent=d.at_risk?`${d.at_risk} ticket(s) at breach risk`:'Queue under control';}
 
 async function who(){const{r,d}=await api('/api/me');me=r.ok?d:null;
- if(me)$('authbar').innerHTML=`<span>${esc(me.name)} (${esc(me.role)})</span> <button class="btn ghost" onclick="signout()">Sign out</button>`;
+ if(me)$('authbar').innerHTML=`<span class="auth-user" title="${esc(me.name)} (${esc(me.role)})">${esc(me.name)} (${esc(me.role)})</span> <button class="btn ghost" onclick="signout()">Sign out</button>`;
  loadQueue();loadNotes();}
 window.signout=async()=>{await api('/api/signout',{method:'POST',body:'{}'});location.href='/'};
 
@@ -43,9 +43,14 @@ window.doSignup=async()=>{const{r,d}=await api('/api/signup',{method:'POST',body
 window.doSignin=async()=>{if(!$('aEmail').value||!$('aPw').value){$('aOut').textContent='Please enter your email and password.';return}
  const{r,d}=await api('/api/signin',{method:'POST',body:JSON.stringify({email:$('aEmail').value,password:$('aPw').value})});
  $('aOut').textContent=r.ok?`Welcome back, ${d.name}.`:d.error;if(r.ok)setTimeout(()=>location.href='/',700)};
-window.doForgot=async()=>{const{d}=await api('/api/forgot',{method:'POST',body:JSON.stringify({email:$('aEmail').value})});
- $('aOut').textContent=d.message+(d.delivery==='not_configured'?' (Email delivery is not configured on this server yet — contact admin.)':'')};
-window.doReset=async()=>{const{r,d}=await api('/api/reset',{method:'POST',body:JSON.stringify(
+window.doForgot=async()=>{const email=$('aEmail').value.trim();
+ if(!email){$('aOut').textContent='Please enter your registered email.';$('aEmail').focus();return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('aOut').textContent='Please enter a valid email address.';$('aEmail').focus();return}
+ const{r,d}=await api('/api/forgot',{method:'POST',body:JSON.stringify({email})});
+ $('aOut').textContent=r.ok?d.message+(d.delivery==='not_configured'?' (Email delivery is not configured on this server yet — contact admin.)':''):(d.error||'Could not send a reset code. Please try again.')};
+window.doReset=async()=>{if(!$('aEmail').value.trim()||!$('aCode').value.trim()||!$('aPw').value){
+  $('aOut').textContent='Please enter your email, reset code and new password.';return}
+ const{r,d}=await api('/api/reset',{method:'POST',body:JSON.stringify(
  {email:$('aEmail').value,code:$('aCode').value,password:$('aPw').value})});
  $('aOut').textContent=r.ok?'Password reset. Please sign in.':d.error;if(r.ok)setTimeout(()=>location.href='/signin',800)};
 
@@ -115,13 +120,17 @@ window.setStatus=async(id,status)=>{const create_kb=status==='Solved'&&confirm('
 $('refreshBtn').onclick=()=>{stats();loadQueue()};
 
 /* KB */
-async function loadKb(q=''){const{d}=await api('/api/kb?q='+encodeURIComponent(q));
+async function loadKb(q=''){const{d}=await api('/api/kb?q='+encodeURIComponent(q.trim()));
+ if(!d.articles.length){$('kbList').innerHTML='<p class="muted">No matching fixes found. Try different words, or create a ticket above.</p>';return}
  $('kbList').innerHTML=d.articles.map(a=>`<div class="kb"><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p>
  <p class="muted">👍 ${a.helpful} · 🩹 self-healed ${a.deflections}</p>
  <button class="btn ghost" onclick="helpful(${a.id})">Helpful</button>
  <button class="btn ghost" onclick="deflect(${a.id})">This fixed it</button></div>`).join('');}
 window.helpful=async id=>{await api('/api/kb/helpful',{method:'POST',body:JSON.stringify({id})});loadKb()};
 $('kbBtn').onclick=()=>loadKb($('kbSearch').value);
+$('kbSearch').addEventListener('keydown',e=>{if(e.key==='Enter')loadKb($('kbSearch').value)});
+let kbTimer;$('kbSearch').addEventListener('input',e=>{clearTimeout(kbTimer);
+ kbTimer=setTimeout(()=>loadKb(e.target.value),300)});
 
 /* Notifications + push */
 async function loadNotes(){if(!me)return;const{d}=await api('/api/notifications');
@@ -136,3 +145,6 @@ $('pushBtn').onclick=async()=>{
  alert('Notifications enabled on this device. Server push sending needs VAPID keys configured — in-app + email updates still work.');};
 
 stats();who();loadKb();authPage();
+/* Keep headline stats current without a manual refresh. */
+setInterval(()=>{if(!document.hidden)stats()},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)stats()});

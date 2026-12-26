@@ -1,5 +1,5 @@
 """ResolveRadar — AI voice/chat triage + SLA risk radar + knowledge self-heal.
-Project 2 by Faris Ali Javed. © 2026 Faris Ali Javed. All rights reserved.
+By Faris Ali Javed. © 2026 Faris Ali Javed. All rights reserved.
 Stdlib-only Python so it deploys free anywhere. SQLite storage (DATABASE_PATH),
 Brevo email via BREVO_API_KEY, web-push subscriptions stored honestly.
 """
@@ -157,10 +157,19 @@ class H(BaseHTTPRequestHandler):
                   "by_priority":{k:sum(1 for r in open_rows if r["priority"]==k) for k in SLA_HOURS},
                   "by_category":{k:sum(1 for r in rows if r["category"]==k) for k in sorted({r["category"] for r in rows})}})
             if p=="/api/kb":
-                q=(parse_qs(urlparse(self.path).query).get("q",[""])[0]).lower()
+                q=(parse_qs(urlparse(self.path).query).get("q",[""])[0]).strip().lower()
                 rows=[dict(r) for r in c.execute("SELECT * FROM kb ORDER BY helpful DESC")]
-                if q: rows=sorted(rows,key=lambda a:-similarity(q,a["title"]+" "+a["body"]+" "+a["tags"]))
-                return self.send_json(200,{"articles":rows})
+                if q:
+                    scored=[]
+                    for a in rows:
+                        hay=(a["title"]+" "+a["body"]+" "+(a["tags"] or "")).lower()
+                        score=similarity(q,hay)
+                        # Exact phrase / tag hits are strong matches even when
+                        # the article body is long and cosine similarity is low.
+                        if q in hay: score=max(score,0.5)
+                        if score>=0.08: scored.append((score,a))
+                    rows=[a for _,a in sorted(scored,key=lambda x:-x[0])]
+                return self.send_json(200,{"articles":rows,"query":q,"count":len(rows)})
             if p=="/api/tickets":
                 if not u: return self.send_json(401,{"error":"Sign in first"})
                 if u["role"] in ("agent","admin"):
@@ -214,6 +223,10 @@ class H(BaseHTTPRequestHandler):
                 return self.send_json(200,{"ok":True},"rr_session=; HttpOnly; Path=/; Max-Age=0")
             if p=="/api/forgot":
                 email=(d.get("email") or "").strip().lower()
+                if not email:
+                    return self.send_json(400,{"error":"Please enter your registered email."})
+                if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$",email):
+                    return self.send_json(400,{"error":"Please enter a valid email address."})
                 row=c.execute("SELECT * FROM users WHERE email=?",(email,)).fetchone()
                 status="not_registered"
                 if row:
@@ -230,6 +243,8 @@ class H(BaseHTTPRequestHandler):
                     "message":"If that email is registered, a reset code has been sent."})
             if p=="/api/reset":
                 email=(d.get("email") or "").strip().lower(); code=(d.get("code") or "").strip(); pw=d.get("password") or ""
+                if not email or not code or not pw:
+                    return self.send_json(400,{"error":"Please enter your email, reset code and new password."})
                 if len(pw)<8: return self.send_json(400,{"error":"Password must be at least 8 characters."})
                 row=c.execute("""SELECT rowid,* FROM resets WHERE email=? AND used=0 AND expires>?
                                  ORDER BY rowid DESC""",(email,ISO(NOW()))).fetchone()

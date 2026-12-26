@@ -1,6 +1,6 @@
 # LinkedIn draft — DO NOT POST without Faris approving exact wording
 
-🚀 Project 2 is here: ResolveRadar — a different kind of AI IT helpdesk.
+🚀 ResolveRadar — a different kind of AI IT helpdesk.
 
 IT Pilot (Project 1) was a classic ticket system. ResolveRadar asks a new
 question: can we see the SLA breach before it happens?
@@ -15,5 +15,5 @@ solved tickets become new knowledge articles.
 Built with Python, explainable AI scoring, secure auth and real statistics.
 © 2026 Faris Ali Javed
 
-Live: [ADD LIVE LINK] · GitHub: https://github.com/farisj123/resolveradar
+Live: https://resolveradar.onrender.com · GitHub: https://github.com/farisj123/resolveradar
 #ITSupport #ServiceDesk #AI #Python #Helpdesk

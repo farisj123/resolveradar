@@ -1,6 +1,6 @@
 # ResolveRadar — AI Triage & SLA Risk Desk
 
-**Project 2 by Faris Ali Javed** · © 2026 Faris Ali Javed. All rights reserved.
+**By Faris Ali Javed** · © 2026 Faris Ali Javed. All rights reserved.
 
 A genuinely different AI IT helpdesk from IT Pilot (Project 1). IT Pilot is a
 classic ticket system; ResolveRadar is built around three ideas:

@@ -15,3 +15,5 @@ Unverified / blocked:
 - Web push: service worker + permission flow ready; sending needs VAPID keys.
 - Voice: Web Speech API, browser-dependent (Chrome/Edge), not tested on Faris phone.
 - SQLite persistence: free host disk may reset; attach disk/Postgres for production.
+
+- 26 Dec fixes: empty/invalid forgot validation (frontend + API 400), mobile auth header wraps/truncates, KB search filters with empty state + live typing, stats auto-refresh every 15s and on tab return.

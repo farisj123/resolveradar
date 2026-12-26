@@ -62,5 +62,30 @@ class API(unittest.TestCase):
         self.assertEqual(s,200); self.assertTrue(d["kb_created"])
         s,d,_=self.req("/api/stats"); self.assertGreaterEqual(d["solved"],1)
         s,d,_=self.req("/api/kb?q=wifi"); self.assertTrue(d["articles"])
+        self.assertTrue(all("wifi" in (a["title"]+" "+a["body"]+" "+a["tags"]).lower()
+                            or "wi-fi" in (a["title"]+" "+a["body"]+" "+a["tags"]).lower()
+                            for a in d["articles"]))
+        self.assertLess(len(d["articles"]),6)  # search filters, not just sorts
+        s,d,_=self.req("/api/kb?q=zzzzqqqq"); self.assertEqual(d["articles"],[])
+        s,d,_=self.req("/api/kb"); self.assertGreaterEqual(len(d["articles"]),6)
+        s,d,_=self.req("/api/forgot",{"email":""}); self.assertEqual(s,400)
+        self.assertIn("registered email",d["error"])
+        s,d,_=self.req("/api/forgot",{"email":"not-an-email"}); self.assertEqual(s,400)
         s,d,_=self.req("/api/forgot",{"email":"t@example.com"}); self.assertTrue(d["ok"])
+        s,d,_=self.req("/api/reset",{"email":"","code":"","password":""})
+        self.assertEqual(s,400)
 if __name__=="__main__": unittest.main()
+
+
+class StaticFixes(unittest.TestCase):
+    def read(self,*parts):
+        with open(os.path.join(os.path.dirname(__file__),"..",*parts)) as f: return f.read()
+    def test_frontend_fixes_present(self):
+        js=self.read("static","app.js"); css=self.read("static","styles.css")
+        self.assertIn("Please enter your registered email.",js)
+        self.assertIn("setInterval(()=>{if(!document.hidden)stats()},15000)",js)
+        self.assertIn("No matching fixes found",js)
+        self.assertIn("addEventListener('input'",js)
+        self.assertIn("#authbar{display:flex",css)
+        self.assertIn(".auth-user{max-width:34vw",css)
+        self.assertIn("flex-wrap:wrap",css)
