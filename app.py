@@ -119,7 +119,7 @@ class H(BaseHTTPRequestHandler):
         if p.startswith("/api/"): return self.api_get(p)
         # SPA routes: /, /signup, /signin, /forgot, /app ...
         static = {"/styles.css":"text/css","/app.js":"text/javascript","/sw.js":"text/javascript",
-                  "/manifest.webmanifest":"application/manifest+json"}
+                  "/manifest.webmanifest":"application/manifest+json","/logo.svg":"image/svg+xml"}
         name = static.get(p)
         path = os.path.join(ROOT,"static", p.lstrip("/") if name else "index.html")
         if not os.path.isfile(path): return self.send_json(404,{"error":"Not found"})

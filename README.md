@@ -1,5 +1,7 @@
 # ResolveRadar — AI Triage & SLA Risk Desk
 
+<p><img src="static/logo.svg" alt="ResolveRadar logo" width="96" height="96"></p>
+
 **By Faris Ali Javed** · © 2026 Faris Ali Javed. All rights reserved.
 
 A genuinely different AI IT helpdesk from IT Pilot (Project 1). IT Pilot is a
